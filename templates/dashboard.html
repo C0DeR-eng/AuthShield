@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Console | AuthShield</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dashboard-body">
+    
+    <!-- Top Navigation -->
+    <nav class="dash-nav glass-panel">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="shield-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <span class="brand-name">AuthShield <span class="badge">Console</span></span>
+            </div>
+            <div class="nav-controls">
+                <div class="user-profile">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <!-- Dynamic rendering of the logged-in user -->
+                    <span class="username">{{ user.username }}</span>
+                </div>
+                <!-- Connected securely to the logout route -->
+                <a href="{{ url_for('logout') }}" class="btn-outline"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+        <header class="dash-header">
+            <h1>Welcome to the Security Console</h1>
+            <p>Your session is active and protected by AuthShield security protocols.</p>
+        </header>
+
+        <!-- Security Status Grid -->
+        <section class="status-grid">
+            <!-- Card 1 -->
+            <div class="status-card glass-panel">
+                <div class="card-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                <div class="card-content">
+                    <h3>Authentication</h3>
+                    <div class="status-indicator success">
+                        <span class="pulse"></span> Authenticated
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="status-card glass-panel">
+                <div class="card-icon"><i class="fa-solid fa-key"></i></div>
+                <div class="card-content">
+                    <h3>Password Protection</h3>
+                    <div class="status-indicator success">
+                        <span class="pulse"></span> Securely Hashed
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="status-card glass-panel">
+                <div class="card-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                <div class="card-content">
+                    <h3>Attack Prevention</h3>
+                    <div class="status-indicator success">
+                        <span class="pulse"></span> Active Protection
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="status-card glass-panel">
+                <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+                <div class="card-content">
+                    <h3>Session Status</h3>
+                    <div class="status-indicator success">
+                        <span class="pulse"></span> HttpOnly Protected
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Split Content Area -->
+        <div class="dash-content-split">
+            <!-- Security Overview -->
+            <section class="info-section glass-panel">
+                <h2>Security Architecture Overview</h2>
+                <div class="info-block">
+                    <h4><i class="fa-solid fa-lock"></i> Credential Storage</h4>
+                    <p>Passwords are never stored in plaintext. They are processed using slow hashing algorithms designed to be computationally expensive, preventing offline cracking.</p>
+                </div>
+                <div class="info-block">
+                    <h4><i class="fa-solid fa-ban"></i> Lockout Mechanism</h4>
+                    <p>The server tracks failed authentication attempts. Reaching the threshold triggers a temporary account lockout, mathematically nullifying automated brute-force attacks.</p>
+                </div>
+            </section>
+
+            <!-- Recent Activity Placeholder -->
+            <section class="activity-section glass-panel">
+                <h2>Recent Authentication Activity</h2>
+                <div class="table-responsive">
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Status</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Login Attempt</td>
+                                <td><span class="badge badge-success">Success</span></td>
+                                <td>Just now</td>
+                            </tr>
+                            <tr>
+                                <td>Account Created</td>
+                                <td><span class="badge badge-info">System</span></td>
+                                <td>10 mins ago</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="placeholder-note">* This is placeholder data for Phase 2 UI preview.</p>
+            </section>
+        </div>
+    </main>
+
+</body>
+</html>

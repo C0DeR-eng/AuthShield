@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AuthShield Secure System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-layout">
+        
+        <aside class="auth-sidebar">
+            <div class="sidebar-content">
+                <div class="brand">
+                    <div class="shield-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h1>AuthShield</h1>
+                </div>
+                <h2 class="sidebar-subtitle">Create Your Identity</h2>
+                <p class="sidebar-desc">Establish your secure account. Your credentials will be protected using modern cryptographic hashing.</p>
+                
+                <ul class="security-features">
+                    <li><i class="fa-solid fa-check"></i> Zero Plaintext Storage</li>
+                    <li><i class="fa-solid fa-check"></i> Automated Rate Limiting</li>
+                    <li><i class="fa-solid fa-check"></i> Session Hijacking Defense</li>
+                </ul>
+            </div>
+            <div class="sidebar-bg-glow"></div>
+        </aside>
+
+        <main class="auth-main">
+            <div class="auth-card glass-panel register-panel">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Set up your authentication credentials.</p>
+                </div>
+
+                <div id="register-message" class="message-container" aria-live="polite"></div>
+
+                <form id="register-form" class="auth-form" action="#" method="POST">
+                    <div class="input-group">
+                        <label for="reg-username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="reg-username" name="username" placeholder="Choose a unique username" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key input-icon"></i>
+                            <input type="password" id="reg-password" name="password" placeholder="Create a strong password" required autocomplete="new-password">
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="reg-password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Password Requirements Panel -->
+                    <div class="password-requirements-panel">
+                        <div class="strength-meter">
+                            <div class="strength-segment" id="seg-1"></div>
+                            <div class="strength-segment" id="seg-2"></div>
+                            <div class="strength-segment" id="seg-3"></div>
+                            <div class="strength-segment" id="seg-4"></div>
+                        </div>
+                        <ul class="req-list">
+                            <li id="req-len" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Minimum 8 characters</li>
+                            <li id="req-upper" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Uppercase character</li>
+                            <li id="req-lower" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Lowercase character</li>
+                            <li id="req-num" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Number</li>
+                            <li id="req-spec" class="req-item"><i class="fa-solid fa-circle-xmark"></i> Special character</li>
+                        </ul>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-confirm">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="reg-confirm" name="confirm_password" placeholder="Repeat your password" required autocomplete="new-password">
+                        </div>
+                        <span id="match-indicator" class="match-text"></span>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="register-btn">
+                        <span class="btn-text">Register Securely</span>
+                        <i class="fa-solid fa-shield-check"></i>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/login" class="text-link">Return to Login</a></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

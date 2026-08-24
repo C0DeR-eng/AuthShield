@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AuthShield Secure System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-layout">
+        
+        <!-- Left Side: Security Information Panel -->
+        <aside class="auth-sidebar">
+            <div class="sidebar-content">
+                <div class="brand">
+                    <div class="shield-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h1>AuthShield</h1>
+                </div>
+                <h2 class="sidebar-subtitle">Secure Authentication System</h2>
+                <p class="sidebar-desc">Enterprise-grade protection for your credentials and sessions.</p>
+                
+                <ul class="security-features">
+                    <li><i class="fa-solid fa-check"></i> Secure Password Hashing</li>
+                    <li><i class="fa-solid fa-check"></i> Server-Side Brute-Force Protection</li>
+                    <li><i class="fa-solid fa-check"></i> Temporary Account Lockout</li>
+                    <li><i class="fa-solid fa-check"></i> Protected HttpOnly Sessions</li>
+                </ul>
+            </div>
+            <div class="sidebar-bg-glow"></div>
+        </aside>
+
+        <!-- Right Side: Login Form -->
+        <main class="auth-main">
+            <div class="auth-card glass-panel">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Enter your credentials to access the secure console.</p>
+                </div>
+
+                <!-- Backend Messages & Lockout UI -->
+                <div id="login-message" class="message-container" aria-live="polite">
+                    
+                    <!-- Phase 4: Lockout State -->
+                    {% if locked %}
+                        <div class="alert alert-error lockout-alert" style="text-align: center; padding: 24px 20px; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 8px;">
+                            <i class="fa-solid fa-lock" style="font-size: 2.2rem; color: #ef4444; margin-bottom: 12px; display: block;"></i>
+                            <strong style="display: block; font-size: 1.15rem; color: #f87171; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Account Temporarily Locked</strong>
+                            <p style="margin: 0 0 16px 0; color: #fca5a5; font-size: 0.95rem; line-height: 1.4;">Too many unsuccessful authentication attempts.</p>
+                            <div style="background: rgba(0, 0, 0, 0.4); padding: 12px 24px; border-radius: 6px; display: inline-block;">
+                                <i class="fa-regular fa-clock" style="color: #9ca3af; margin-right: 8px;"></i>
+                                <span id="lockout-timer" data-seconds="{{ remaining_seconds }}" style="font-family: monospace; font-size: 1.35rem; font-weight: 600; color: #fff; letter-spacing: 1px;">--:--</span>
+                            </div>
+                        </div>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                const timerEl = document.getElementById('lockout-timer');
+                                let remaining = parseInt(timerEl.getAttribute('data-seconds'), 10);
+                                
+                                // Visually disable the form completely
+                                const loginBtn = document.getElementById('login-btn');
+                                const inputs = document.querySelectorAll('#login-form input');
+                                if(loginBtn) {
+                                    loginBtn.disabled = true;
+                                    loginBtn.style.opacity = '0.4';
+                                    loginBtn.style.cursor = 'not-allowed';
+                                }
+                                inputs.forEach(inp => {
+                                    inp.disabled = true;
+                                    inp.style.opacity = '0.5';
+                                });
+
+                                function updateDisplay() {
+                                    if (remaining <= 0) {
+                                        timerEl.textContent = "00:00";
+                                        // Do a clean GET reload to remove the POST state so they can log in
+                                        window.location.href = window.location.pathname; 
+                                        return;
+                                    }
+                                    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+                                    const s = String(remaining % 60).padStart(2, '0');
+                                    timerEl.textContent = `${m}:${s}`;
+                                    remaining--;
+                                    setTimeout(updateDisplay, 1000);
+                                }
+                                updateDisplay();
+                            });
+                        </script>
+                    {% endif %}
+
+                    <!-- Standard Flashes (hidden during lockout to avoid clutter) -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages and not locked %}
+                            {% for category, message in messages %}
+                                <div class="alert {% if category == 'error' %}alert-error{% else %}alert-success{% endif %}"
+                                     style="{% if category != 'error' %}background: rgba(16, 185, 129, 0.1); border-left-color: #10b981; color: #6ee7b7;{% endif %}">
+                                    <i class="fa-solid {% if category == 'error' %}fa-triangle-exclamation{% else %}fa-circle-check{% endif %}"></i>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                </div>
+                
+                <form id="login-form" class="auth-form" action="/login" method="POST">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" name="password" placeholder="••••••••••••" required autocomplete="current-password">
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="login-btn">
+                        <span class="btn-text">Secure Login</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="/register" class="text-link">Register securely</a></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
